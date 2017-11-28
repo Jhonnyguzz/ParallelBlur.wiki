@@ -12,3 +12,5 @@
 **GPU (cuda)**
 * Definición
 * Implementación
+
+** How to run **
