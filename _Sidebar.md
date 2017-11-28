@@ -15,4 +15,4 @@
 * [Implementation](https://github.com/JonathanJumper/ParallelBlur/wiki/Cuda-Implementation)
 
 **How to run**
-* [Make](https://github.com/JonathanJumper/ParallelBlur/wiki/Make)
+* [Script](https://github.com/JonathanJumper/ParallelBlur/wiki/Script)
