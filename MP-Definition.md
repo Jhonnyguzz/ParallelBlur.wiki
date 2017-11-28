@@ -10,5 +10,5 @@ By default, each thread executes the parallelized section of code independently.
 
 The runtime environment allocates threads to processors depending on usage, machine load and other factors. The runtime environment can assign the number of threads based on environment variables, or the code can do so using functions. The OpenMP functions are included in a header file labelled omp.h in C/C++.
 
-[[https://github.com/JonathanJumper/ParallelBlur/blob/master/Wiki/mp_1.png|alt=Imagen]]
+[[https://github.com/JonathanJumper/ParallelBlur/blob/master/Wiki/mp_d_1.png|alt=Imagen]]
 
