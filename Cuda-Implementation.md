@@ -9,10 +9,12 @@ Declare Cuda function by sending first 3 arguments are the vectors with the orig
 * d_R
 * d_G
 * d_B
+
 The next 3 arguments are the ones where we are going to write the blurred image, passed as:
 * d_RED
 * d_GREEN
 * d_BLUE
+
 The _size_ argument to iterate through rows and cols
 The kernel radius to apply the filter
 The Number of threads
