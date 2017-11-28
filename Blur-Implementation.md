@@ -29,14 +29,14 @@ else
 Create and offset to keep things safe and get the time to do analysis later:
 
 ```C
-    //always radius less than protect
-    int protect = radius + 1;
+//always radius less than protect
+int protect = radius + 1;
     
-    //take the time
-    struct timespec start, finish;
-    double elapsed;
+//take the time
+struct timespec start, finish;
+double elapsed;
 
-    clock_gettime(CLOCK_MONOTONIC, &start);
+clock_gettime(CLOCK_MONOTONIC, &start);
 ```
 
 We then, Iterate through the structure and replace the pixels In the former Blurred Image created
@@ -69,13 +69,13 @@ We finally take the time elapsed and write the output.
 
 ```C
 clock_gettime(CLOCK_MONOTONIC, &finish);
-    elapsed = (finish.tv_sec - start.tv_sec);
-    elapsed += (finish.tv_nsec - start.tv_nsec) / 1000000000.0;
-	std::cout<<"Time: "<< elapsed << std::endl;
+elapsed = (finish.tv_sec - start.tv_sec);
+elapsed += (finish.tv_nsec - start.tv_nsec) / 1000000000.0;
+std::cout<<"Time: "<< elapsed << std::endl;
 
-	//write in file
-	std::ofstream output;
-    output.open("mainResult.txt", std::ofstream::app | std::ofstream::out );
-    output<< imageName <<", "<< radius << ", "<< elapsed << std::endl;
-	output.close();
+//write in file
+std::ofstream output;
+output.open("mainResult.txt", std::ofstream::app | std::ofstream::out );
+output<< imageName <<", "<< radius << ", "<< elapsed << std::endl;
+output.close();
 ```
