@@ -12,7 +12,8 @@ Este tipo de ruido se explica mediante el modelo de función de densidad normal 
 
 [[https://github.com/username/repository/blob/master/img/octocat.png|alt=Imagen]]
 
-** Filtro ** 
+**Filtro** 
+
 El filtrado es un tipo de operación que altera el valor de un píxel en función de los valores de los píxeles que le rodean, es por ello que a este tipo de procesamiento de la imagen también se le denomina procesamiento basado en la vecindad u operación de vecindad, en nuestro caso es un filtro lineal, en el que cada píxel en la imagen resultante tiene un valor igual al valor promedio de sus píxeles vecinos en la imagen de entrada en cada uno de los canales RGB.
 
 La distancia del vecino depende del tamaño del kernel.
