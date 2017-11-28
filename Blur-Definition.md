@@ -1,6 +1,6 @@
 In image processing, a blur is a widely used effect, typically to reduce image noise and reduce detail. The visual effect of this blurring technique is a smooth blur resembling that of viewing the image through a translucent screen, distinctly different from the bokeh effect produced by an out-of-focus lens or the shadow of an object under usual illumination.
 
-Tipos de ruido:
+Types of noise:
 
 [[https://github.com/JonathanJumper/ParallelBlur/blob/master/Wiki/b_d_1.png|alt=Imagen]]
 
@@ -10,7 +10,7 @@ This article is to introduce Gaussian Blur algorithm, you will find this a simpl
 
 The so called blur can be understood as taking a pixel as the average value of its surrounding pixels.
 
-[[https://github.com/username/repository/blob/master/wiki/b_d_2.png|alt=Imagen]]
+[[https://github.com/username/repository/blob/master/Wiki/b_d_2.png|alt=Imagen]]
 
 On the above graph, 2 is the center point, the surrounding points are 1
 
