@@ -65,3 +65,72 @@ if( !image.data )
 }
 ````
 
+We read the arguments of kernel radius and number of threads given, if available
+
+```C
+if (argv[2]==NULL || argc<3) {
+	radius = 3;
+	NUM_THREADS = 4;
+	std::cout<<"Radius and NUM_THREADS are null"<<std::endl;
+}
+else {
+	radius = atoi(argv[2]);
+}
+
+if (argv[3]==NULL || argc<4) {
+	NUM_THREADS = 4;
+	std::cout<<"NUM_THREADS is null"<<std::endl;
+}
+else {
+	NUM_THREADS = atoi(argv[3]);
+}
+```
+
+We prepare the image for executing the blurring, and take the time
+```C
+blur = image.clone();
+
+//take the time
+struct timespec start, finish;
+double elapsed;
+
+clock_gettime(CLOCK_MONOTONIC, &start);
+```
+
+We launch our POSIX threads
+
+```C
+pthread_t threads[NUM_THREADS];
+int rc;
+long i;
+
+for (i = 0; i < NUM_THREADS; ++i)
+{
+	rc = pthread_create(&threads[i], NULL, blur_image, (void*) i);
+	if(rc)
+		perror("Error: we cannot create thread");
+}
+```
+
+we synchronize the threads after execution
+
+```C
+//this join increases runtime
+for (i = 0; i < NUM_THREADS; ++i)
+pthread_join(threads[i], NULL);
+
+clock_gettime(CLOCK_MONOTONIC, &finish);
+elapsed = (finish.tv_sec - start.tv_sec);
+elapsed += (finish.tv_nsec - start.tv_nsec) / 1000000000.0;
+std::cout<<"Time: "<< elapsed << std::endl;
+```
+
+And finally write the output for future analysis:
+
+```C
+//write in file
+std::ofstream output;
+output.open("mainposixResult.txt", std::ofstream::app | std::ofstream::out );
+output<< imageName <<", "<< radius << ", " << NUM_THREADS <<", "<< elapsed << std::endl;
+output.close();
+```
