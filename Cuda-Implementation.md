@@ -105,7 +105,7 @@ int total_size = image.rows * image.cols;
 int NTHREADS = 192;
 int threadsPerBlock = 256;
 ```
-
+Get the Kernel radius and number of threads from arguments, if present
 ```C
 if(argv[2]==NULL || argc<3) {
   radius = 3;
