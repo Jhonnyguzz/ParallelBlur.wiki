@@ -94,3 +94,175 @@ if( !image.data )
 
 Mat blur = image.clone();
 ```
+
+```C
+int radius;
+size_t the_size = image.rows * image.cols * sizeof(int);
+int total_size = image.rows * image.cols;
+
+int NTHREADS = 192;
+int threadsPerBlock = 256;
+```
+
+```C
+if(argv[2]==NULL || argc<3) {
+  radius = 3;
+  NTHREADS = 192;
+  threadsPerBlock = 256;
+  std::cout<<"Radius and CUDA NUM_THREADS are null"<<std::endl;
+}
+else {
+  radius = atoi(argv[2]);
+}
+
+if (argv[3]==NULL || argc<4) {
+	NTHREADS = 192;
+  threadsPerBlock = 256;
+	std::cout<<"CUDA NUM_THREADS is null"<<std::endl;
+}
+else {
+	NTHREADS = atoi(argv[3]);
+  threadsPerBlock = atoi(argv[3]);
+}
+```
+
+```C
+//error variable for cuda
+cudaError_t err = cudaSuccess;
+
+int *h_R, *h_G, *h_B, *h_RED, *h_GREEN, *h_BLUE;
+int *d_R, *d_G, *d_B, *d_RED, *d_GREEN, *d_BLUE;
+
+//Memory in Host
+h_R = new int[the_size];
+h_G = new int[the_size];
+h_B = new int[the_size];
+h_RED = new int[the_size];
+h_GREEN = new int[the_size];
+h_BLUE = new int[the_size];
+```
+
+```C
+//Fill Arrays RED GREEN BLUE with zero
+randomFill(h_RED, image.rows, image.cols);
+randomFill(h_GREEN, image.rows, image.cols);
+randomFill(h_BLUE, image.rows, image.cols);
+
+//Fill arrays RGB with data image
+//TODO
+for (int i = 0; i < image.rows; ++i)
+{
+  for (int j = 0; j < image.cols; ++j)
+  {
+    h_R[i*image.cols+j] = image.at<Vec3b>(i,j)[0];
+    h_G[i*image.cols+j] = image.at<Vec3b>(i,j)[1];
+    h_B[i*image.cols+j] = image.at<Vec3b>(i,j)[2];
+  }
+}
+```
+
+```C
+//Memory for cuda in video device
+err = cudaMalloc((void**)&d_R, the_size);
+checkError("Error al reservar memoria para R",err);
+
+err = cudaMalloc((void**)&d_G, the_size);
+checkError("Error al reservar memoria para G",err);
+
+err = cudaMalloc((void**)&d_B, the_size);
+checkError("Error al reservar memoria para B",err);
+
+err = cudaMalloc((void**)&d_RED, the_size);
+checkError("Error al reservar memoria para RED",err);
+
+err = cudaMalloc((void**)&d_GREEN, the_size);
+checkError("Error al reservar memoria para GREEN",err);
+
+err = cudaMalloc((void**)&d_BLUE, the_size);
+checkError("Error al reservar memoria para BLUE",err);
+
+//Copy data matrixes RGB from Host to video device
+
+err = cudaMemcpy(d_R, h_R, the_size, cudaMemcpyHostToDevice);
+checkError("Error al pasar los datos de RED al device", err);
+
+err = cudaMemcpy(d_G, h_G, the_size, cudaMemcpyHostToDevice);
+checkError("Error al pasar los datos de GREEN al device", err);
+
+err = cudaMemcpy(d_B, h_B, the_size, cudaMemcpyHostToDevice);
+checkError("Error al pasar los datos de BLUE al device", err);
+```
+
+```C
+blurEffect<<<blocksPerGrid, threadsPerBlock>>>(d_R,d_G,d_B,d_RED,d_GREEN,d_BLUE,total_size,image.rows,image.cols, radius, NTHREADS);
+```
+
+```C
+err = cudaGetLastError();
+checkError("Error al ejecutar el kernel",err);
+
+//Cuda memory to host
+err = cudaMemcpy(h_RED, d_RED, the_size, cudaMemcpyDeviceToHost);
+checkError("Error al pasar los datos de R al device", err);
+
+err = cudaMemcpy(h_GREEN, d_GREEN, the_size, cudaMemcpyDeviceToHost);
+checkError("Error al pasar los datos de G al device", err);
+
+err = cudaMemcpy(h_BLUE, d_BLUE, the_size, cudaMemcpyDeviceToHost);
+checkError("Error al pasar los datos de B al device", err);
+```
+
+Move memory to New vector
+```C
+for (int i = 0; i < image.rows; ++i)
+{
+	for (int j = 0; j < image.cols; ++j)
+	{
+		blur.at<Vec3b>(i,j)[0] = h_RED[i*image.cols+j];
+		blur.at<Vec3b>(i,j)[1] = h_GREEN[i*image.cols+j];
+		blur.at<Vec3b>(i,j)[2] = h_BLUE[i*image.cols+j];
+	}
+}
+```
+
+Take the time and write the output for future analysis 
+```C
+//take the time
+clock_gettime(CLOCK_MONOTONIC, &finish);
+elapsed = (finish.tv_sec - start.tv_sec);
+elapsed += (finish.tv_nsec - start.tv_nsec) / 1000000000.0;
+std::cout<<"Time: "<< elapsed << std::endl;
+
+//write in file
+std::ofstream output;
+output.open("maincudaResult.txt", std::ofstream::app | std::ofstream::out );
+output<< imageName <<", "<< radius << ", " << threadsPerBlock <<", "<< elapsed << std::endl;
+output.close();
+```
+Free variables
+```C
+//free Memory in device
+err=cudaFree(d_R);
+checkError("Error al liberar la memoria del device R",err);
+err=cudaFree(d_G);
+checkError("Error al liberar la memoria del device G",err);
+err=cudaFree(d_B);
+checkError("Error al liberar la memoria del device B",err);
+err=cudaFree(d_RED);
+checkError("Error al liberar la memoria del device RED",err);
+err=cudaFree(d_GREEN);
+checkError("Error al liberar la memoria del device GREEN",err);
+err=cudaFree(d_BLUE);
+checkError("Error al liberar la memoria del device BLUE",err);
+
+err = cudaDeviceReset();
+checkError("Error al resetear el device",err);
+
+//free memory in host
+delete h_R;
+delete h_G;
+delete h_B;
+delete h_RED;
+delete h_GREEN;
+delete h_BLUE;
+```
