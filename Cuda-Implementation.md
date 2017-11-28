@@ -5,7 +5,17 @@ Import libraries
 #include <opencv2/opencv.hpp>
 ```
 
-Declare Cuda function
+Declare Cuda function by sending first 3 arguments are the vectors with the original image, created in the device as 
+* d_R
+* d_G
+* d_B
+The next 3 arguments are the ones where we are going to write the blurred image, passed as:
+* d_RED
+* d_GREEN
+* d_BLUE
+The _size_ argument to iterate through rows and cols
+The kernel radius to apply the filter
+The Number of threads
 ```C
 __global__ void blurEffect(int *R, int *G, int *B, int *RED, int *GREEN, int *BLUE, int size, int rows, int cols, int kernel, int NTHREADS)
 {
