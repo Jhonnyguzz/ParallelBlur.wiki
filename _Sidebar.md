@@ -1,5 +1,6 @@
 **Blur**
 * [Definition](https://github.com/JonathanJumper/ParallelBlur/wiki/Blur-Definition)
+* [Implementación](https://github.com/JonathanJumper/ParallelBlur/wiki/Blur-Implementation)
 
 **POSIX Threads (pthreads)** 
 * [Definition](https://github.com/JonathanJumper/ParallelBlur/wiki/Posix-Definition)
