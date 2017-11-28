@@ -4,26 +4,26 @@ we first read the Image:
 
 ```C
 char* imageName = argv[1];
-	Mat image;
-	image = imread( imageName, IMREAD_COLOR );
-	if( !image.data )
-	{
-		std::cout<<" No image data \n ";
-		return -1;
-	}
+Mat image;
+image = imread( imageName, IMREAD_COLOR );
+if( !image.data )
+{
+	std::cout<<" No image data \n ";
+	return -1;
+}
 ```
 
 Create the Blurred Image as a copy, and assign the radius of kernel
 
 ```C
- Mat blur = image.clone();
+Mat blur = image.clone();
 
-	int radius;
+int radius;
 
-	if(argv[2]==NULL || argc<3)
-		radius = 3;
-	else
-		radius = atoi(argv[2]);
+if(argv[2]==NULL || argc<3)
+	radius = 3;
+else
+	radius = atoi(argv[2]);
 ```
 
 Create and offset to keep things safe and get the time to do analysis later:
