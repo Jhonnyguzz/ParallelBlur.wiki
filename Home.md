@@ -3,7 +3,7 @@ Image blurring is a technique in image processing where a filter is applied to t
 
 The objective of this is to implement the blurring in secuential (traditional) and parallel ways to see its performance, different ways where proposed to the former: POSIX Threads (pthreads), Threads (openMP) y usage of GPU (cuda).
 
-Different libraries where used in the code, primarily **_opencv_** to do the image readings, and the blurring was  raw made.
+Different libraries where used in the code, primarily **_opencv_** to do the image readings, and the blurring was raw made.
 
 **Blur**
 * [Definition](https://github.com/JonathanJumper/ParallelBlur/wiki/Blur-Definition)
