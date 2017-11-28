@@ -29,11 +29,11 @@ Create the Blurred Image as a copy, and assign the radius of kernel
 Create and offset to keep things safe and get the time to do analysis later:
 
 ```C
-//always radius less than protect
-	int protect = radius + 1;
-
-	//take the time
-	struct timespec start, finish;
+    //always radius less than protect
+    int protect = radius + 1;
+    
+    //take the time
+    struct timespec start, finish;
     double elapsed;
 
     clock_gettime(CLOCK_MONOTONIC, &start);
