@@ -9,3 +9,6 @@ The section of code that is meant to run in parallel is marked accordingly, with
 By default, each thread executes the parallelized section of code independently. Work-sharing constructs can be used to divide a task among the threads so that each thread executes its allocated part of the code. Both task parallelism and data parallelism can be achieved using OpenMP in this way.
 
 The runtime environment allocates threads to processors depending on usage, machine load and other factors. The runtime environment can assign the number of threads based on environment variables, or the code can do so using functions. The OpenMP functions are included in a header file labelled omp.h in C/C++.
+
+[[https://github.com/JonathanJumper/ParallelBlur/blob/master/Wiki/mp_1.png|alt=Imagen]]
+
