@@ -144,14 +144,13 @@ h_GREEN = new int[the_size];
 h_BLUE = new int[the_size];
 ```
 
+Fill Arrays for each channel RED GREEN BLUE with zeros
 ```C
-//Fill Arrays RED GREEN BLUE with zero
 randomFill(h_RED, image.rows, image.cols);
 randomFill(h_GREEN, image.rows, image.cols);
 randomFill(h_BLUE, image.rows, image.cols);
 
 //Fill arrays RGB with data image
-//TODO
 for (int i = 0; i < image.rows; ++i)
 {
   for (int j = 0; j < image.cols; ++j)
@@ -163,8 +162,8 @@ for (int i = 0; i < image.rows; ++i)
 }
 ```
 
+Allocate memory in GPU
 ```C
-//Memory for cuda in video device
 err = cudaMalloc((void**)&d_R, the_size);
 checkError("Error al reservar memoria para R",err);
 
@@ -182,9 +181,10 @@ checkError("Error al reservar memoria para GREEN",err);
 
 err = cudaMalloc((void**)&d_BLUE, the_size);
 checkError("Error al reservar memoria para BLUE",err);
+```
 
-//Copy data matrixes RGB from Host to video device
-
+Copy data matrix RGB from Host to GPU (device)
+```C
 err = cudaMemcpy(d_R, h_R, the_size, cudaMemcpyHostToDevice);
 checkError("Error al pasar los datos de RED al device", err);
 
@@ -195,15 +195,16 @@ err = cudaMemcpy(d_B, h_B, the_size, cudaMemcpyHostToDevice);
 checkError("Error al pasar los datos de BLUE al device", err);
 ```
 
+Call the Cuda Function with given vectors
 ```C
 blurEffect<<<blocksPerGrid, threadsPerBlock>>>(d_R,d_G,d_B,d_RED,d_GREEN,d_BLUE,total_size,image.rows,image.cols, radius, NTHREADS);
 ```
 
+Get errors and copy from memory from device to host
 ```C
 err = cudaGetLastError();
 checkError("Error al ejecutar el kernel",err);
 
-//Cuda memory to host
 err = cudaMemcpy(h_RED, d_RED, the_size, cudaMemcpyDeviceToHost);
 checkError("Error al pasar los datos de R al device", err);
 
