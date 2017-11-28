@@ -1,5 +1,5 @@
 **Suavizado**
-* Definición
+* [Definición](https://github.com/JonathanJumper/ParallelBlur/wiki/Suavizado-Definici%C3%B3n)
 
 **Hilos POSIX (pthreads)** 
 * Definición
