@@ -1,17 +1,17 @@
-**Suavizado**
-* [Definición](https://github.com/JonathanJumper/ParallelBlur/wiki/Suavizado-Definici%C3%B3n)
+**Blur**
+* [Definition](https://github.com/JonathanJumper/ParallelBlur/wiki/Blur-Definition)
 
-**Hilos POSIX (pthreads)** 
-* Definición
-* Implementación
+**POSIX Threads (pthreads)** 
+* [Definition](https://github.com/JonathanJumper/ParallelBlur/wiki/Posix-Definition)
+* [Implementación](https://github.com/JonathanJumper/ParallelBlur/wiki/Posix-Implementation)
 
 **Hilos (openMP)**
-* Definición
-* Implementación
+* [Definition](https://github.com/JonathanJumper/ParallelBlur/wiki/MP-Definition)
+* [Implementación](https://github.com/JonathanJumper/ParallelBlur/wiki/MP-Implementation)
 
 **GPU (cuda)**
-* Definición
-* Implementación
+* [Definition](https://github.com/JonathanJumper/ParallelBlur/wiki/Cuda-Definition)
+* [Implementación](https://github.com/JonathanJumper/ParallelBlur/wiki/Cuda-Implementation)
 
 **How to run**
-* Make
+* [Definition](https://github.com/JonathanJumper/ParallelBlur/wiki/Make)
