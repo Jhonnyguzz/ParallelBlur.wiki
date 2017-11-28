@@ -60,3 +60,37 @@ __global__ void blurEffect(int *R, int *G, int *B, int *RED, int *GREEN, int *BL
 
 }
 ```
+
+```C
+void randomFill(int *V, int row, int col){
+  for(int i=0 ; i<row ; i++){
+    for(int j=0 ; j<col ; j++){
+      V[i*col+j] = 0;
+    }
+  }
+}
+```
+
+```C
+void checkError(string s,cudaError_t err){
+	if(err != cudaSuccess){
+		std::cout<<s<<" "<<cudaGetErrorString(err)<<std::endl;
+		exit(EXIT_FAILURE);
+	}
+}
+```
+
+Read the Image and create the one for the blur effect
+
+```C
+char* imageName = argv[1];
+Mat image;
+image = imread( imageName, IMREAD_COLOR );
+if( !image.data )
+{
+  std::cout<<" No image data \n ";
+  return -1;
+}
+
+Mat blur = image.clone();
+```
