@@ -2,7 +2,7 @@ In image processing, a blur is a widely used effect, typically to reduce image n
 
 Tipos de ruido:
 
-[[https://github.com/username/repository/blob/master/wiki/b_d_1.png|alt=Imagen]]
+[[https://github.com/JonathanJumper/ParallelBlur/blob/master/Wiki/b_d_1.png|alt=Imagen]]
 
 There are many algorithms to implement blur, one of them is called Gaussian Blur algorithm. It utilizes Gaussian distribution to process images.
 
