@@ -182,8 +182,7 @@ checkError("Error al reservar memoria para GREEN",err);
 err = cudaMalloc((void**)&d_BLUE, the_size);
 checkError("Error al reservar memoria para BLUE",err);
 ```
-
-Copy data matrix RGB from Host to GPU (device)
+Using cudaMemcpy(), we copy the input data to the device with the parameter _cudaMemcpyHostToDevice_ and copy the result data back to the host with _cudaMemcpyDeviceToHost_
 ```C
 err = cudaMemcpy(d_R, h_R, the_size, cudaMemcpyHostToDevice);
 checkError("Error al pasar los datos de RED al device", err);
@@ -242,7 +241,7 @@ output.open("maincudaResult.txt", std::ofstream::app | std::ofstream::out );
 output<< imageName <<", "<< radius << ", " << threadsPerBlock <<", "<< elapsed << std::endl;
 output.close();
 ```
-Free variables
+Because we are environmentally conscientious coders, we clean up after ourselves with cudaFree()
 ```C
 //free Memory in device
 err=cudaFree(d_R);
