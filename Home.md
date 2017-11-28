@@ -13,7 +13,7 @@ Different libraries where used in the code, primarily **_opencv_** to do the ima
 * [Definition](https://github.com/JonathanJumper/ParallelBlur/wiki/Posix-Definition)
 * [Implementation](https://github.com/JonathanJumper/ParallelBlur/wiki/Posix-Implementation)
 
-**Hilos (openMP)**
+**Threads (openMP)**
 * [Definition](https://github.com/JonathanJumper/ParallelBlur/wiki/MP-Definition)
 * [Implementation](https://github.com/JonathanJumper/ParallelBlur/wiki/MP-Implementation)
 
