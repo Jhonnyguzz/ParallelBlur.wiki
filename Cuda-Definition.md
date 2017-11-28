@@ -4,6 +4,6 @@ The CUDA platform is accessible to software developers through CUDA-accelerated 
 
 In addition to libraries, compiler directives, CUDA C/C++ and CUDA Fortran, the CUDA platform supports other computational interfaces, including the Khronos Group's OpenCL,[5] Microsoft's DirectCompute, OpenGL Compute Shaders and C++ AMP.[6] Third party wrappers are also available for Python, Perl, Fortran, Java, Ruby, Lua, Haskell, R, MATLAB, IDL, and native support in Mathematica.
 
-Our GPU Card used for this implementation had this characteristics
+Our NVIDIA Card used for this implementation had this characteristics
 
 [[https://github.com/JonathanJumper/ParallelBlur/blob/master/Wiki/cuda.png|alt=Imagen]]
