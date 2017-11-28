@@ -1,0 +1,2 @@
+El suavizado de imágenes crea una aproximación que se obtiene a partir de aplicar un filtro a sus pixeles, en nuestro caso lineal, en el que cada píxel en la imagen resultante tiene un valor igual al valor promedio de sus píxeles vecinos en la imagen de entrada en cada uno de los canales RGB.
+La distancia del vecino depende del tamaño del kernel.
