@@ -60,6 +60,7 @@ __global__ void blurEffect(int *R, int *G, int *B, int *RED, int *GREEN, int *BL
 
 }
 ```
+
 Function to populate the Vector
 ```C
 void randomFill(int *V, int row, int col){
@@ -70,6 +71,7 @@ void randomFill(int *V, int row, int col){
   }
 }
 ```
+
 Function to check if error is present and print it
 ```C
 void checkError(string s,cudaError_t err){
@@ -80,7 +82,7 @@ void checkError(string s,cudaError_t err){
 }
 ```
 
-Read the Image and create, one for the blur effect
+Read the Image and create one for the blur effect
 ```C
 char* imageName = argv[1];
 Mat image;
@@ -93,6 +95,7 @@ if( !image.data )
 
 Mat blur = image.clone();
 ```
+
 Declare the structure of the Vector
 ```C
 int radius;
@@ -125,8 +128,8 @@ else {
 }
 ```
 
+Declare variables in host memory
 ```C
-//error variable for cuda
 cudaError_t err = cudaSuccess;
 
 int *h_R, *h_G, *h_B, *h_RED, *h_GREEN, *h_BLUE;
