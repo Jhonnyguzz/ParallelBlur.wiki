@@ -1,19 +1,26 @@
 
-El suavizado de una imagen o _blur_ en inglés, es un algoritmo de procesamiento de imágenes donde se le aplica un _filtro_ a sus pixeles para reducir el ruido.
+Image blurring is a technique in image processing where a filter is applied to the image pixels in order to soften and reduce noise.
 
-El objetivo de esta práctica es implementar el algoritmo de forma secuencial y paralela para comparar su rendimiento, para la ultima se utilizaron diferentes aproximaciones: hilos POSIX (pthreads), hilos (openMP) y uso de la GPU (cuda).
+The objective of this is to implement the blurring in secuential (traditional) and parallel ways to see its performance, different ways where proposed to the former: POSIX Threads (pthreads), Threads (openMP) y usage of GPU (cuda).
 
-**Suavizado**
-* Definición
+Different libraries where used in the code, prmarily _opencv_ to do the image readings, and the blurring was mae raw.
 
-**Hilos POSIX (pthreads)** 
-* Definición
-* Implementación
+**Blur**
+* Definition
+* Implementation
 
-**Hilos (openMP)**
-* Definición
-* Implementación
+**POSIX Threads (pthreads)** 
+* Definition
+* Implementation
+
+**Threads (openMP)**
+* Definition
+* Implementation
 
 **GPU (cuda)**
-* Definición
-* Implementación
+* Definition
+* Implementation
+
+**How to run**
+* Make
+
