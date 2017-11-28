@@ -1,9 +1,13 @@
+Compile programs with needed libraries
 ```Bash
 g++ main.cpp -o main `pkg-config --cflags --libs opencv` -lpthread -lm
 g++ mainposix.cpp -o mainposix `pkg-config --cflags --libs opencv` -lpthread -lm
 g++ -fopenmp mainopenmp.cpp -o mainopenmp `pkg-config --cflags --libs opencv` -lpthread -lm
 /usr/local/cuda-7.5/bin/nvcc maincuda.cu -o maincuda `pkg-config --cflags --libs opencv`
-	
+```Bash
+
+Execute programs
+```Bash
 #SECUENCIAL
 
 echo "Executing secuencial version 720p image"
