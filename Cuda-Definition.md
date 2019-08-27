@@ -6,4 +6,4 @@ In addition to libraries, compiler directives, CUDA C/C++ and CUDA Fortran, the 
 
 Our NVIDIA Card used for this implementation had this characteristics
 
-[[https://github.com/JonathanJumper/ParallelBlur/blob/master/Wiki/cuda.png|alt=Imagen]]
+[[https://github.com/Jhonnyguzz/ParallelBlur/blob/master/Wiki/cuda.png|alt=Imagen]]
