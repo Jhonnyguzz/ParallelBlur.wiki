@@ -6,21 +6,21 @@ The objective of this is to implement the blurring in secuential (traditional) a
 Different libraries where used in the code, primarily **_opencv_** to do the image readings, and the blurring was raw made.
 
 **Blur**
-* [Definition](https://github.com/JonathanJumper/ParallelBlur/wiki/Blur-Definition)
-* [Secuential Implementation](https://github.com/JonathanJumper/ParallelBlur/wiki/Blur-Implementation)
+* [Definition](https://github.com/Jhonnyguzz/ParallelBlur/wiki/Blur-Definition)
+* [Secuential Implementation](https://github.com/Jhonnyguzz/ParallelBlur/wiki/Blur-Implementation)
 
 **POSIX Threads (pthreads)** 
-* [Definition](https://github.com/JonathanJumper/ParallelBlur/wiki/Posix-Definition)
-* [Implementation](https://github.com/JonathanJumper/ParallelBlur/wiki/Posix-Implementation)
+* [Definition](https://github.com/Jhonnyguzz/ParallelBlur/wiki/Posix-Definition)
+* [Implementation](https://github.com/Jhonnyguzz/ParallelBlur/wiki/Posix-Implementation)
 
 **Threads (openMP)**
-* [Definition](https://github.com/JonathanJumper/ParallelBlur/wiki/MP-Definition)
-* [Implementation](https://github.com/JonathanJumper/ParallelBlur/wiki/MP-Implementation)
+* [Definition](https://github.com/Jhonnyguzz/ParallelBlur/wiki/MP-Definition)
+* [Implementation](https://github.com/Jhonnyguzz/ParallelBlur/wiki/MP-Implementation)
 
 **GPU (cuda)**
-* [Definition](https://github.com/JonathanJumper/ParallelBlur/wiki/Cuda-Definition)
-* [Implementation](https://github.com/JonathanJumper/ParallelBlur/wiki/Cuda-Implementation)
+* [Definition](https://github.com/Jhonnyguzz/ParallelBlur/wiki/Cuda-Definition)
+* [Implementation](https://github.com/Jhonnyguzz/ParallelBlur/wiki/Cuda-Implementation)
 
 **How to run**
-* [Script](https://github.com/JonathanJumper/ParallelBlur/wiki/Script)
+* [Script](https://github.com/Jhonnyguzz/ParallelBlur/wiki/Script)
 
