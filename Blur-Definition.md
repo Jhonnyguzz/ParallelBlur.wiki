@@ -10,15 +10,15 @@ This article is to introduce Gaussian Blur algorithm, you will find this a simpl
 
 The so called blur can be understood as taking a pixel as the average value of its surrounding pixels.
 
-[[https://github.com/JonathanJumper/ParallelBlur/blob/master/Wiki/b_d_2.png|alt=Imagen]]
+[[https://github.com/Jhonnyguzz/ParallelBlur/blob/master/Wiki/b_d_2.png|alt=Imagen]]
 
 On the above graph, 2 is the center point, the surrounding points are 1
 
-[[https://github.com/JonathanJumper/ParallelBlur/blob/master/Wiki/b_d_3.png|alt=Imagen]]
+[[https://github.com/Jhonnyguzz/ParallelBlur/blob/master/Wiki/b_d_3.png|alt=Imagen]]
 
 The center point will take the average value of its surrounding points, it will be 1. From value perspective, it's a smoothing. On graphic, it's a blur effect. The center point will lose its detail.
 
-[[https://github.com/JonathanJumper/ParallelBlur/blob/master/Wiki/b_d_5.png|alt=Imagen]]
+[[https://github.com/Jhonnyguzz/ParallelBlur/blob/master/Wiki/b_d_5.png|alt=Imagen]]
 
 The above are graphs of original, 3 pixels blur radius and 10 pixels blur radius. The bigger the blur radius, the more blur the picture is.
 
