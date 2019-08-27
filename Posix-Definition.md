@@ -22,7 +22,7 @@ Before understanding a thread, one first needs to understand a UNIX process. A p
 * Shared libraries
 * Inter-process communication tools (such as message queues, pipes, semaphores, or shared memory). 
 
-[[https://github.com/JonathanJumper/ParallelBlur/blob/master/Wiki/p_d_1.png|alt=Imagen]]
+[[https://github.com/Jhonnyguzz/ParallelBlur/blob/master/Wiki/p_d_1.png|alt=Imagen]]
 
 Threads use and exist within these process resources, yet are able to be scheduled by the operating system and run as independent entities largely because they duplicate only the bare essential resources that enable them to exist as executable code.
 
